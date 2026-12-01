@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Go-Web-Skeleton</title>
+    <link rel="stylesheet" href="/static/css/main.css">
+    <link rel="icon" href="/static/img/favicon-gopher.png" type="image/x-icon">
+    <script src="/static/js/main.js" defer></script>
+</head>
+<body>
+<main>
+    <h1>Go-Web-Skeleton</h1>
+    <h2>localhost: {{ .Port }}</h2>
+    <h3>Uptime: {{ .Uptime }}</h3>
+    <h3>Since: {{ .Since }}</h3>
+    <div>UPS Status:
+
+    {{ if contains .Status "ONLINE" }}
+        <span style="padding:12px;background-color: lime;color:#333;border: 3px solid  green">ONLINE</span>
+    {{ else }}
+        <span style="padding:12px;background-color: red;color:#fff;border: 3px solid  red">OFFLINE</span>
+    {{ end }}
+    </div>
+</main>
+<script src="/static/js/bottom.js"></script>
+</body>
+</html>

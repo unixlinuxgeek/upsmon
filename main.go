@@ -52,11 +52,11 @@ func main() {
 	fs := http.FileServer(http.FS(staticFS))
 
 	http.Handle("/static/", fs)
-	http.HandleFunc("/", mainHandler)
+	http.HandleFunc("/", dashboard)
 	log.Fatal(http.ListenAndServe(":"+strconv.Itoa(*port), nil))
 }
 
-func mainHandler(w http.ResponseWriter, r *http.Request) {
+func dashboard(w http.ResponseWriter, r *http.Request) {
 
 	path, err := exec.LookPath("uptime")
 	if err != nil {
